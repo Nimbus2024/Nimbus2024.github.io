@@ -1,0 +1,16 @@
+{{- /* Ports refactor-content's R4/R5 (G-03). Inline images always get the
+       popup wrapper; the home card cover is rendered by home.html instead.
+       Obsidian saves attachments under static/ and inserts vault-relative
+       links (e.g. static/assets/img/posts/foo.png); rewrite those to the
+       public URL before handing off to the theme's image helper. */ -}}
+{{- $src := .Destination -}}
+{{- $src = replaceRE `^(\.\./|\./)*static/` "/" $src -}}
+{{- partial "image.html" (dict
+  "src" $src
+  "alt" .Text
+  "class" (.Attributes.class | default "")
+  "width" .Attributes.width
+  "height" .Attributes.height
+  "lqip" .Attributes.lqip
+  "page" .Page
+) -}}
