@@ -59,7 +59,8 @@ function parseFrontMatter(raw) {
 
 function walkFiles(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name.startsWith('.') || entry.name === 'node_modules') continue;
+    if (entry.name.startsWith('.') || entry.name.toLowerCase() === 'node_modules') continue;
+    if (entry.isDirectory() && entry.name.toLowerCase() === 'templates') continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walkFiles(full, out);
     else if (entry.isFile()) out.push(full);
@@ -164,11 +165,14 @@ function askHidden(question) {
 async function main() {
   const args = process.argv.slice(2);
   let sourceArg = null;
+  let outputArg = null;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--source' && args[i + 1]) sourceArg = args[++i];
+    else if (args[i] === '--output' && args[i + 1]) outputArg = args[++i];
     else if (!args[i].startsWith('-') && !sourceArg) sourceArg = args[i];
   }
   const sourceDir = path.resolve(ROOT, sourceArg || 'private-src');
+  const outputPath = outputArg ? path.resolve(ROOT, outputArg) : OUTPUT;
   if (!fs.existsSync(sourceDir) || !fs.statSync(sourceDir).isDirectory()) {
     throw new Error(`Private source directory not found: ${sourceDir}`);
   }
@@ -179,7 +183,11 @@ async function main() {
     const base = path.basename(file);
     if (!filesByBasename.has(base)) filesByBasename.set(base, file);
   }
-  const markdownFiles = allFiles.filter((file) => file.toLowerCase().endsWith('.md'));
+  const markdownFiles = allFiles.filter((file) => {
+    if (!file.toLowerCase().endsWith('.md')) return false;
+    const relativeParts = path.relative(sourceDir, file).split(path.sep).map((part) => part.toLowerCase());
+    return !relativeParts.includes('attachments') && !relativeParts.includes('templates');
+  });
   if (!markdownFiles.length) throw new Error(`No .md files found in ${sourceDir}`);
 
   const seenSlugs = new Map();
@@ -240,9 +248,9 @@ async function main() {
     cipher.getAuthTag()
   ]);
 
-  fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
+  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(
-    OUTPUT,
+    outputPath,
     JSON.stringify({
       version: 1,
       kdf: 'PBKDF2-SHA256',
@@ -253,7 +261,7 @@ async function main() {
     })
   );
 
-  console.log(`已加密 ${posts.length} 篇私密文章：${path.relative(ROOT, OUTPUT)}`);
+  console.log(`已加密 ${posts.length} 篇私密文章：${path.relative(ROOT, outputPath)}`);
   console.log('记得在 GitHub Desktop 里 commit + push；私密源文件没有写进仓库。');
 }
 

@@ -309,7 +309,9 @@
             b64ToBytes(payload.ciphertext)
           );
           const data = JSON.parse(new TextDecoder().decode(plainBuffer));
-          posts = Array.isArray(data.posts) ? data.posts : [];
+          posts = (Array.isArray(data.posts) ? data.posts : []).filter(
+            (post) => !/^\s*\{\{.*\}\}\s*$/.test(String(post.title || ''))
+          );
           passwordInput.value = '';
           lock.hidden = true;
           content.hidden = false;

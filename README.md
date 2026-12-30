@@ -138,6 +138,8 @@ Notes:
   `+08:00`, description, `tags: [private]`, and `categories: [Notes]`.
 - Images referenced from private Markdown or Obsidian wikilinks are embedded
   into the encrypted bundle (up to 5 MB each).
+- The private vault's `templates/` directory and Markdown under `attachments/`
+  are not published as posts.
 - The password is never stored in the repository, and there is no recovery.
   Rerun `private-publish.cmd` with a new password to replace the bundle.
 - This is client-side encryption: it is good for casual privacy, but anyone
