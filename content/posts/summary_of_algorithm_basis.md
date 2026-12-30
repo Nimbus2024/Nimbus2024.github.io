@@ -21,10 +21,10 @@ draft: false
 主要包括两方面考量，**时间复杂度**与**空间复杂度**。
 表示为关于输入规模$n$的函数$T(n)\&M(n)$
 ### 常用渐进复杂度记号
-$f=O(g): \exists C>0 , n_0\in \mathbb{N}, \forall n\geq n_0, 0\leq f(n) \leq c\cdot g(n)$
-$f=\Omega(g): \exists C>0 , n_0\in \mathbb{N}, \forall n\geq n_0, c\cdot g(n)\leq f(n)$
-$f=o(g): \lim_{n\to \infty} f(n)/g(n) =0$
-$f=\omega(g): \lim_{n\to \inf} f(n)/g(n) =\infty$
+- $f=O(g): \exists C>0 , n_0\in \mathbb{N}, \forall n\geq n_0, 0\leq f(n) \leq c\cdot g(n)$
+- $f=\Omega(g): \exists C>0 , n_0\in \mathbb{N}, \forall n\geq n_0, c\cdot g(n)\leq f(n)$
+- $f=o(g): \lim_{n\to \infty} f(n)/g(n) =0$
+- $f=\omega(g): \lim_{n\to \inf} f(n)/g(n) =\infty$
 
 ### 递推式计算
 由于算法设计中常用到递归的设计思想，此时容易得到关于复杂度的**递推式**，而我们需要解出其具体渐进复杂度，于是需要掌握求解递推式的方法。
@@ -41,7 +41,10 @@ $f=\omega(g): \lim_{n\to \inf} f(n)/g(n) =\infty$
 	6. 而$T(n)$是各层的和，且树高实际上会由整数限制，截断到有限层。
 	7. 但我们不妨假设无限层，那就收敛到$T(n) = \sum_{k=1}^{N} a_kf(n/b_k)/[1-\sum_{k=1}^{N} a_kf(n/b_k)]$
 3. 主定理法：递归树法的定理版。不过处理的是弱化版本，$T(n) = aT(n/b) +f(n)$
-	1. $\exists \epsilon>0, f(n)=O(n^{\log_b a-\epsilon})$, 此时叶节点主导，$T(n)=\Theta(n^{\log_b a})$
+	1. $\exists \epsilon>0, f(n)=O(n^{\log_b a-\epsilon})$，此时叶节点主导，$T(n)=\Theta(n^{\log_b a})$
 	2. $\exists k\in \mathbb{N},f(n)=\Theta(n^{\log_b a}\lg^k(n))$，则此时各层尺度一致，高$\lg n$，于是$T(n) = \Theta(n^{\log_b a}\lg^{k+1}(n))$
+	3. $\exists \epsilon>0, f(n)=\Omega(n^{\log_b a+\epsilon})$，且$\exists c > 0,af(n/b) \leq cf(n)$，此时根节点主导，$T(n)=\Theta(f(n))$
+***
+
 
 
