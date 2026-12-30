@@ -228,7 +228,7 @@
         articleTitle.textContent = post.title || post.slug;
         listEl.hidden = true;
         backButton.hidden = false;
-        articleEl.innerHTML = marked.parse(post.body || '');
+        articleEl.innerHTML = marked.parse(post.body || '', { breaks: true, gfm: true });
         articleEl.hidden = false;
         typeset(articleEl);
         window.scrollTo({ top: 0, behavior: 'smooth' });
