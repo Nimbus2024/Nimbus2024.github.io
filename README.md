@@ -114,7 +114,9 @@ encrypted bundle `static/private/data.enc.json` is committed; the private
 Markdown source is not.
 
 1. Keep private notes in a separate private Obsidian vault, or in a
-   gitignored `private-src/` folder.
+   gitignored `private-src/` folder. The private vault has a ready template at
+   `templates/private-post.md`; enable the **Templates** core plugin and set
+   its folder to `templates`.
 2. Double-click `private-publish.cmd`, or run:
 
    ```bash
@@ -123,13 +125,17 @@ Markdown source is not.
 
    with no argument it uses `private-src/`.
 3. Enter a password twice. The script writes `static/private/data.enc.json`.
-4. Commit and push with GitHub Desktop.
+4. `private-publish.cmd` then stages only that file, commits it as
+   `Update private posts`, and pushes to `origin`. If the push fails, open
+   GitHub Desktop and click **Push origin**.
 5. Open <https://nimbus2024.github.io/private/> and enter the password.
 
 Notes:
 
 - Supported front matter: `title`, `date`, `description`, `tags`,
   `categories`. Missing title/date fall back to the filename and mtime.
+- The private template (`templates/private-post.md`) creates title, date
+  `+08:00`, description, `tags: [private]`, and `categories: [Notes]`.
 - Images referenced from private Markdown or Obsidian wikilinks are embedded
   into the encrypted bundle (up to 5 MB each).
 - The password is never stored in the repository, and there is no recovery.
