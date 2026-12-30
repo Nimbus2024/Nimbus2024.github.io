@@ -186,6 +186,7 @@ async function main() {
   const markdownFiles = allFiles.filter((file) => {
     if (!file.toLowerCase().endsWith('.md')) return false;
     const relativeParts = path.relative(sourceDir, file).split(path.sep).map((part) => part.toLowerCase());
+    if (relativeParts.length === 1 && relativeParts[0] === 'readme.md') return false;
     return !relativeParts.includes('attachments') && !relativeParts.includes('templates');
   });
   if (!markdownFiles.length) throw new Error(`No .md files found in ${sourceDir}`);
@@ -262,7 +263,7 @@ async function main() {
   );
 
   console.log(`已加密 ${posts.length} 篇私密文章：${path.relative(ROOT, outputPath)}`);
-  console.log('记得在 GitHub Desktop 里 commit + push；私密源文件没有写进仓库。');
+  console.log('直接运行本脚本时请自行 commit + push；用 private-publish.cmd 会自动提交。');
 }
 
 main().catch((err) => {

@@ -7,13 +7,13 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-set "SRC="
-set /p "SRC=Private notes folder (empty for private-src): "
-if "%SRC%"=="" (
-  node tools\private-encrypt.mjs
-) else (
-  node tools\private-encrypt.mjs "%SRC%"
+set "SRC=F:\Program\Repos\PrivateNotes"
+if not exist "%SRC%\" (
+  echo Private notes folder not found: %SRC%
+  pause
+  exit /b 1
 )
+node tools\private-encrypt.mjs "%SRC%"
 if errorlevel 1 (
   echo Encryption failed. Nothing committed.
   pause

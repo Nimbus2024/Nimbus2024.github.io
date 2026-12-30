@@ -113,11 +113,13 @@ The public site includes a password-protected entry at `/private/`. Only the
 encrypted bundle `static/private/data.enc.json` is committed; the private
 Markdown source is not.
 
-1. Keep private notes in a separate private Obsidian vault, or in a
-   gitignored `private-src/` folder. The private vault has a ready template at
-   `templates/private-post.md`; enable the **Templates** core plugin and set
-   its folder to `templates`.
-2. Double-click `private-publish.cmd`, or run:
+1. Keep private notes in the private Obsidian vault at
+   `F:\Program\Repos\PrivateNotes` (or a gitignored `private-src/` folder).
+   The vault has a ready template at `templates/private-post.md` and a
+   Chinese workflow guide at `README.md`; enable the **Templates** core
+   plugin and set its folder to `templates`.
+2. Double-click `private-publish.cmd`; the source path is hardcoded to
+   `F:\Program\Repos\PrivateNotes`. To use another folder, run:
 
    ```bash
    node tools/private-encrypt.mjs "F:\path\to\PrivateNotes"
@@ -138,8 +140,8 @@ Notes:
   `+08:00`, description, `tags: [private]`, and `categories: [Notes]`.
 - Images referenced from private Markdown or Obsidian wikilinks are embedded
   into the encrypted bundle (up to 5 MB each).
-- The private vault's `templates/` directory and Markdown under `attachments/`
-  are not published as posts.
+- The private vault's `templates/` directory, root `README.md`, and Markdown
+  under `attachments/` are not published as posts.
 - The password is never stored in the repository, and there is no recovery.
   Rerun `private-publish.cmd` with a new password to replace the bundle.
 - This is client-side encryption: it is good for casual privacy, but anyone
