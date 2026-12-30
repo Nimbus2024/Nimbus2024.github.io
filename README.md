@@ -107,6 +107,39 @@ Notes:
 - Compress images and strip EXIF/GPS metadata before uploading; Pages CMS
   uploads the original file.
 
+## Private password-protected posts
+
+The public site includes a password-protected entry at `/private/`. Only the
+encrypted bundle `static/private/data.enc.json` is committed; the private
+Markdown source is not.
+
+1. Keep private notes in a separate private Obsidian vault, or in a
+   gitignored `private-src/` folder.
+2. Double-click `private-publish.cmd`, or run:
+
+   ```bash
+   node tools/private-encrypt.mjs "F:\path\to\PrivateNotes"
+   ```
+
+   with no argument it uses `private-src/`.
+3. Enter a password twice. The script writes `static/private/data.enc.json`.
+4. Commit and push with GitHub Desktop.
+5. Open <https://nimbus2024.github.io/private/> and enter the password.
+
+Notes:
+
+- Supported front matter: `title`, `date`, `description`, `tags`,
+  `categories`. Missing title/date fall back to the filename and mtime.
+- Images referenced from private Markdown or Obsidian wikilinks are embedded
+  into the encrypted bundle (up to 5 MB each).
+- The password is never stored in the repository, and there is no recovery.
+  Rerun `private-publish.cmd` with a new password to replace the bundle.
+- This is client-side encryption: it is good for casual privacy, but anyone
+  can download the ciphertext and try offline password guesses. Use a strong
+  password; for real access control use Cloudflare Access or similar.
+- The page uses `noindex`, is not in the sitemap, and the sidebar link can be
+  removed from `config/_default/menus.toml` if you want it unlisted.
+
 ## Dependency updates
 
 `.github/dependabot.yml` checks GitHub Actions weekly and the theme submodule

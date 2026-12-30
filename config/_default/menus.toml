@@ -25,3 +25,10 @@
   weight = 4
   [main.params]
     icon = "fas fa-info-circle"
+
+[[main]]
+  name = "私密"
+  url = "/private/"
+  weight = 5
+  [main.params]
+    icon = "fas fa-lock"
