@@ -70,6 +70,13 @@ during the Hugo build, so images work both from Obsidian and Pages CMS.
 Optional Obsidian community plugins such as **Paste Image As** or **Custom
 Attachment Location** can rename pasted files and compress them to WebP/JPEG.
 
+Publishing public posts without GitHub Desktop: double-click `publish.cmd`.
+It stages only `content/posts/` and `static/assets/img/posts/` (plus
+`static/posts/` if present), commits with the message `Update posts`, and
+pushes to `origin`. Posts with `draft: true` are committed but stay out of
+the built site until the flag is turned off. If the push fails, open GitHub
+Desktop and click **Push origin**.
+
 GitHub Desktop:
 
 1. Install GitHub Desktop and sign in with GitHub.
